@@ -2,7 +2,7 @@
  * This file contains some integration with the native Shopify Reviews app to style it in the context of the theme.
  */
 
-import {Delegate} from "//zaylouniverse.com/cdn/shop/t/2/assets/vendor.min.js?v=20880576495916334881765194171";
+import {Delegate} from "//zaylouniverse.com/cdn/shop/t/4/assets/vendor.min.js?v=20880576495916334881767916802";
 
 const _transformForm = (spr) => {
   const labels = Array.from(spr.querySelectorAll('.spr-form-label')),

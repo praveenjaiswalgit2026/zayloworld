@@ -1,6 +1,6 @@
 .country-flags {
-  background: -webkit-image-set(url("//zaylouniverse.com/cdn/shop/t/2/assets/country-flags.png?v=37230036826556269641765194171") 1x, url("//zaylouniverse.com/cdn/shop/t/2/assets/country-flags-2x.png?v=119388446682176363021765194171") 2x) no-repeat top left;
-  background: image-set(url("//zaylouniverse.com/cdn/shop/t/2/assets/country-flags.png?v=37230036826556269641765194171") 1x, url("//zaylouniverse.com/cdn/shop/t/2/assets/country-flags-2x.png?v=119388446682176363021765194171") 2x) no-repeat top left;
+  background: -webkit-image-set(url("//zaylouniverse.com/cdn/shop/t/4/assets/country-flags.png?v=37230036826556269641767916802") 1x, url("//zaylouniverse.com/cdn/shop/t/4/assets/country-flags-2x.png?v=119388446682176363021767916802") 2x) no-repeat top left;
+  background: image-set(url("//zaylouniverse.com/cdn/shop/t/4/assets/country-flags.png?v=37230036826556269641767916802") 1x, url("//zaylouniverse.com/cdn/shop/t/4/assets/country-flags-2x.png?v=119388446682176363021767916802") 2x) no-repeat top left;
   width: 20px;
   height: 20px;
   flex-shrink: 0;
