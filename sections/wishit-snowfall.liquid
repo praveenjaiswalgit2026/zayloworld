@@ -1,0 +1,133 @@
+{%- style -%}
+.snowfall {
+  height: 0px;
+}
+.snowfall {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+body{
+  overflow-x: hidden;
+}
+.snowflake {
+  position: fixed;
+  color: {{ section.settings.snowflakes_color }};
+  display: block !important;
+  z-index: 2147483647;
+}
+.snowflake:after {
+  content: "{{ section.settings.snowflakes_icon }}";
+  filter: blur(1px);
+}
+
+{% assign speed = 90 | minus: section.settings.speed %}
+{% assign movement_half = movement | divided_by: 2 %}
+{% for i in (1..section.settings.quantity) %}
+{% assign left = "now" | date: "%N" | modulo: 100 | plus: 0 %}
+{% assign top = 20 %}
+{% assign topend = "now" | date: "%N" | modulo: 30 | plus: 100 %}
+{% assign animation_delay = "now" | date: "%N" | modulo: 30 | plus: 0 %}
+{% assign animation_duration = "now" | date: "%N" | modulo: 10 | plus: speed  %}
+{% assign font_size = "now" | date: "%N" | modulo: 20 | plus: 10 %}
+
+{% assign random_movement1 = "now" | date: "%N" | modulo: movement | minus: movement_half %}
+{% assign random_movement2 = "now" | date: "%N" | modulo: movement | minus: movement_half %}
+{% assign random_movement3 = "now" | date: "%N" | modulo: movement | minus: movement_half %}
+
+.snowflake:nth-of-type({{ i }}) {
+  animation-name: snowflake-{{ i }};
+  animation-delay: {{animation_delay}}s;
+  animation-duration: {{animation_duration}}s;
+  animation-iteration-count: infinite;
+  left: {{ left }}%;
+  top: -{{top}}%;
+}
+.snowflake:nth-of-type({{ i }}):after {
+  font-size: {{font_size}}px;
+}
+
+@Keyframes snowflake-{{ i }} {
+  0% {
+    transform: rotate(0deg);
+    left: {{ left }}%;
+    top: -{{top}}%;
+  }
+  25% {
+    left: {{ left | plus: random_movement1}}%;
+  }
+  50% {
+    left: {{ left | plus: random_movement2}}%;
+  }
+  75% {
+    left: {{ left | plus: random_movement3 }}%;
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg);
+    top: {{topend}}%;
+    opacity: 0;
+  }
+}
+{% endfor %}
+{%- endstyle -%}
+<div class="snowfall">
+  {% for i in (1..section.settings.quantity) %}
+  <div class="snowflake"></div>
+  {% endfor %}
+</div><!-- .snowfall -->
+
+{% schema %}
+{
+  "name": "WishIt Snowfall",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "snowflakes_color",
+      "label": "Snowflakes Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "snowflakes_icon",
+      "label": "Snowflakes Icon",
+      "default": "❆",
+      "info": "You can copy paste different symbol"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed",
+      "min": 30,
+      "max": 80,
+      "step": 1,
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "quantity",
+      "label": "Quantity",
+      "min": 50,
+      "max": 350,
+      "step": 5,
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "movement",
+      "label": "Movement",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "WishIt Snowfall"
+    }
+  ]
+}
+{% endschema %}
